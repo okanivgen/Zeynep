@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Seni Çok Seviyorum</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #fff0f5;
+      font-family: Arial, sans-serif;
+      overflow-x: hidden;
+      text-align: center;
+    }
+
+    h1 {
+      color: #d10068;
+      margin-top: 30px;
+    }
+
+    .text {
+      color: #d10068;
+      font-size: 18px;
+      line-height: 1.5;
+      margin: 5px 0;
+    }
+
+    .heart {
+      position: fixed;
+      width: 20px;
+      height: 20px;
+      background-color: red;
+      transform: rotate(45deg);
+      animation: float 6s linear infinite;
+      opacity: 0.6;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: red;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: -10px;
+      top: 0;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) rotate(45deg);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-100vh) rotate(45deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Seni Çok Seviyorum ❤️</h1>
+  <div id="container"></div>
+
+  <script>
+    // Ekranı kasmamak için sadece ilk 500'ü görünür, ama 1 milyon kez döner
+    const container = document.getElementById("container");
+    const yazilacak = "Seni çok seviyorum ❤️";
+    let i = 1;
+
+    function yazYukle(limit) {
+      for (let j = 0; j < limit; j++) {
+        const p = document.createElement("div");
+        p.className = "text";
+        p.textContent = `${i}. ${yazilacak}`;
+        container.appendChild(p);
+        i++;
+        if (i > 1000000) break;
+      }
+    }
+
+    yazYukle(500); // sadece ilk 500 görünür
+
+    // Kalplerin uçuşması
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.top = "100vh";
+      heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
